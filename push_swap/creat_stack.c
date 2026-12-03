@@ -1,27 +1,32 @@
 #include "push_swap.h"
 
-t_list	*ft_lstlast(t_list *lst)
+void	ft_lstclear(t_list **lst)
 {
+	t_list	*new;
+	t_list	*site;
+
 	if (!lst)
-		return NULL;
-	while (lst->next)
+		return ;
+	new = *lst;
+	while (new)
 	{
-		lst = lst->next;
+		site = new;
+		new = new->next;
+		free(site);
 	}
-	return (lst);
+	*lst = NULL;
 }
 
-t_list	*ft_lstnew(void *content)
+t_list	*ft_lstnew(long content)
 {
 	t_list	*node;
 
 	node = malloc(sizeof(t_list));
 	if (!node)
 		return (NULL);
-	node->index = 0;
-	node->content = content;
+	node->content = (int)content;
 	node->next = NULL;
-    node->prev = NULL;
+	node->index = 0;
 	return (node);
 }
 
@@ -35,24 +40,30 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	{
 		node = ft_lstlast(*lst);
 		node->next = new;
-        new->prev = node;
 	}
 	else
 	{
 		*lst = new;
 	}
 }
+
 void	ft_lstadd_front(t_list **lst, t_list *new)
 {
 	if (!lst || !new)
 		return ;
 	new->next = *lst;
-	new->prev = NULL;
-	if (*lst)
-	{
-		(*lst)->prev = NULL;
-	}
 	*lst = new;
+}
+
+t_list	*ft_lstlast(t_list *lst)
+{
+	if (!lst)
+		return (NULL);
+	while (lst->next)
+	{
+		lst = lst->next;
+	}
+	return (lst);
 }
 
 int	ft_lstsize(t_list *lst)
