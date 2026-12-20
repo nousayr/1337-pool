@@ -14,69 +14,58 @@
 #include "ft_printf.h"
 #include <stdio.h>
 
-size_t len_formats(char *str)
+int	ft_manag(char c, va_list *list)
 {
-    size_t len;
-    size_t i;
-
-    i = 0;
-    len = 0;
-    while (str[i])
-    {
-        if (str[i] == '%')
-        {
-            if (str[i + 1] && (str[i + 1] == '%' || str[i + 1] == 'c' || str[i + 1] == 's' || \
-                str[i + 1] == 'p' || str[i + 1] == 'd' || str[i + 1] == 'i' || str[i + 1] == 'u' || \
-                str[i + 1] == 'X' || str[i + 1] == 'x' || str[i + 1] == '%'))
-            {
-                len++;
-            }
-        }
-        i++;
-    }
-    return (len);
+	if (c == 'c')
+		return (ft_putchar(va_arg(*list, int)));
+	else if (c == 'u')
+		return (ft_putnbr(va_arg(*list, unsigned int)));
+	else if ((c == 'i') || (c == 'd'))
+		return (ft_putnbr(va_arg(*list, int)));
+	else if (c == 's')
+		return (ft_putstr(va_arg(*list, char *)));
+	else if (c == 'x' || c == 'X')
+		return (ft_putnbr_hexa(va_arg(*list, unsigned int), c));
+	else if (c == 'p')
+		return (ft_putptr(va_arg(*list, void *)));
+	else if (c == '%')
+		return (ft_putchar('%'));
+	else
+		ft_putchar('%') + ft_putchar(c);
+	return(-1);
 }
 
-int ft_printf(const char *format, ...)
+int	ft_printf(char const *str, ...)
 {
-    size_t len;
-    size_t i = 0;
-    va_list list;
-    len = len_formats(format);
-    va_start(list, len);
-    while (format[i])
-    {
-        if (format[i + 1] && format[i] == '%')
-        {
-            if (format[i + 1] == '%')
-            {
-                
-            }
-            
-        }
-        
-    }
-    
+	va_list	vargs;
+	int		len;
+	int		check;
+
+	va_start(vargs, str);
+	len = 0;
+	if (!str)
+		return (va_end(vargs), -1);
+	while (*str)
+	{
+		if (*str == '%')
+		{
+			if ((check = ft_manag(*(++str), &vargs)) == -1)
+				return (-1);
+			len += check;
+		}
+		else
+		{
+			if (write(1, str, 1) == -1)
+				return (-1);
+			len++;
+		}
+		str++;
+	}
+	return (va_end(vargs), len);
 }
 
-void print(int n, ...)
-{
-    va_list list;
-    va_start(list, n);
-    int i = 0;
-
-    while (i < n)
-    {
-        printf("%i", va_arg(list, int));
-        i++;
-    }
-    va_end(list);
-}
 
 int main()
 {
-    int *n;
-    int nbr = 12;
-    n = &nbr;
-    printf("%x\n", *n);
+	ft_printf("[%x]", -1);;
 }
