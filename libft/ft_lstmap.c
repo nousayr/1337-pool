@@ -6,7 +6,7 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 23:14:14 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/25 23:14:54 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/30 14:56:29 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,29 +14,26 @@
 
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
-	t_list	*creator;
-	t_list	*new_list;
-	t_list	*first_list;
+	t_list	*creat;
+	t_list	*ret_list;
+	void	*content;
 
-	if (!f || !lst)
+	if (!lst || !f)
 		return (NULL);
-	creator = ft_lstnew(f(lst->content));
-	if (!creator)
-		return (NULL);
-	new_list = creator;
-	first_list = new_list;
-	lst = lst->next;
+	ret_list = NULL;
 	while (lst)
 	{
-		creator = ft_lstnew(f(lst->content));
-		if (!creator)
+		content = f(lst->content);
+		creat = ft_lstnew(content);
+		if (!creat)
 		{
-			ft_lstclear(&first_list, del);
+			if (del)
+				del(content);
+			ft_lstclear(&ret_list, del);
 			return (NULL);
 		}
-		new_list->next = creator;
-		new_list = new_list->next;
+		ft_lstadd_back(&ret_list, creat);
 		lst = lst->next;
 	}
-	return (first_list);
+	return (ret_list);
 }

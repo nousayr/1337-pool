@@ -1,110 +1,96 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/10 17:21:42 by nodellao          #+#    #+#             */
+/*   Updated: 2026/11/13 17:40:24 by nodellao         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
-#include <unistd.h>
-#include <stdlib.h>
-#include <fcntl.h>
-#include <stdio.h>
 
-void	*ft_memcpy(void *dst, const void *src, size_t n)
+static char	*ft_read_and_store(int fd, char *stash, char *tmp)
 {
-	size_t	i;
+	int		i;
+	char	*save;
+
+	i = 1;
+	while (i > 0 && !ft_strchr(stash, '\n'))
+	{
+		i = read(fd, tmp, BUFFER_SIZE);
+		if (i < 0)
+		{
+			free(stash);
+			return (NULL);
+		}
+		if (i == 0)
+			break ;
+		tmp[i] = '\0';
+		save = stash;
+		stash = ft_strjoin(stash, tmp);
+		free(save);
+		if (!stash)
+			return (NULL);
+	}
+	return (stash);
+}
+
+static char	*ft_get_line(char *stash)
+{
+	int		i;
+	char	*line;
+
+	if (!stash || !stash[0])
+		return (NULL);
+	i = 0;
+	while (stash[i] && stash[i] != '\n')
+		i++;
+	line = ft_substr(stash, 0, i + (stash[i] == '\n'));
+	return (line);
+}
+
+static char	*ft_update_stash(char *stash)
+{
+	int		i;
+	char	*new_stash;
 
 	i = 0;
-	if (!dst && !src)
+	while (stash[i] && stash[i] != '\n')
+		i++;
+	if (!stash[i])
 	{
+		free(stash);
 		return (NULL);
 	}
-	while (i < n)
+	new_stash = ft_substr(stash, i + 1, ft_strlen(stash) - i);
+	free(stash);
+	if (!new_stash || !new_stash[0])
 	{
-		*((unsigned char *)dst + i) = *((unsigned char *)src + i);
-		i++;
+		free(new_stash);
+		return (NULL);
 	}
-	return (dst);
+	return (new_stash);
 }
 
-size_t	ft_strlen(const char *s)
+char	*get_next_line(int fd)
 {
-	size_t	i;
+	static char	*str;
+	char		*tmp;
+	char		*line;
 
-	i = 0;
-	while (i[s])
-	{
-		i++;
-	}
-	return (i);
-}
-
-char	*ft_strdup(const char *s1)
-{
-	size_t	len;
-	char	*str;
-
-	len = ft_strlen(s1);
-	str = (char *)malloc(len + 1);
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	tmp = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (!tmp)
+		return (NULL);
+	str = ft_read_and_store(fd, str, tmp);
+	free(tmp);
 	if (!str)
 		return (NULL);
-	ft_memcpy(str, s1, len + 1);
-	return (str);
-}
-
-void ft_pad(char *save, char *s, int len)
-{
-    int i = 0;
-    while (i < len)
-    {
-        save[i] = s[i];
-        i++;
-    }
-}
-
-char	*ft_substr(char const *s, unsigned int start, size_t len)
-{
-	char	*str;
-	size_t	i;
-	size_t	len_s;
-
-	if (!s)
-		return (NULL);
-	i = 0;
-	len_s = ft_strlen(s);
-	if (start >= len_s)
-		return (ft_strdup(""));
-	if (len_s - start < len)
-		len = len_s - start;
-	str = (char *)malloc(len + 1);
-	if (!str)
-		return (NULL);
-	while (i < len && s[start + i])
-	{
-		str[i] = s[start + i];
-		i++;
-	}
-	str[i] = '\0';
-	return (str);
-}
-
-char *get_next_line(int fd)
-{
-    char *str;
-    char *save;
-    int i = 0;
-
-    str = (char *)malloc(BUFFER_SIZE);
-    read(fd, str, BUFFER_SIZE);
-    while (str[i] && str[i] != '\n')
-    {
-        i++;
-    }
-    if (str[i] == '\n')
-    {
-        save = (char *)malloc(i + 1);
-        ft_pad(save, str, i + 1);
-    }
-    return save;
-}
-
-int main()
-{
-    int fd = open("foo.txt", O_RDONLY);
-    char *str = get_next_line(fd);
-    printf("%s", str);
+	line = ft_get_line(str);
+	str = ft_update_stash(str);
+	return (line);
 }

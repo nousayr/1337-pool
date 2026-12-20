@@ -6,7 +6,7 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 20:59:53 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/26 23:09:38 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/29 15:14:09 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,10 +36,38 @@ int	ft_atoi(const char *str)
 	}
 	return (sign * (int)val);
 }
-// #include <stdlib.h>
 // #include <stdio.h>
+// #include <string.h>
 // int main()
 // {
-// 	printf("%d\n", ft_atoi("9223372036854775806"));
-// 	printf("%d\n", 	atoi("9223372036854775806"));
+//     // printf("INT_MAX : %i\n", atoi("2147483647"));
+//     // printf("INT_MAX : %i\n", ft_atoi("2147483647"));
+//     // printf("\n");
+
+//     // printf("INT_MAX + 10 : %i\n", atoi("2147483657"));
+//     // printf("INT_MAX + 10 : %i\n", ft_atoi("2147483657"));
+//     // printf("\n");
+
+//     // printf("INT_MIN : %i\n", atoi("-2147483648"));
+//     // printf("INT_MIN : %i\n", ft_atoi("-2147483648"));
+//     // printf("\n");
+
+//     // printf("INT_MIN - 10 : %i\n", atoi("-2147483658"));
+//     // printf("INT_MIN - 10 : %i\n", ft_atoi("-2147483658"));
+//     // printf("\n");
+
+//     // printf("ZERO : %i\n", atoi("0"));
+//     // printf("ZERO : %i\n", ft_atoi("0"));
+//     // printf("\n");
+
+//     // printf("zero : %i\n", atoi("0"));
+//     // printf("zero : %i\n", ft_atoi("0"));
+//     // printf("\n");
+
+//     // printf("positive : %i\n", atoi("1337"));
+//     // printf("positive : %i\n", ft_atoi("1337"));
+//     // printf("\n");
+
+//     // printf("negative : %i\n", atoi("-1337"));
+//     // printf("negative : %i\n", ft_atoi("-1337"));
 // }

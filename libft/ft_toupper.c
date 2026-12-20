@@ -6,9 +6,11 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 11:26:16 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/26 11:26:51 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/28 20:45:43 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "libft.h"
 
 int	ft_toupper(int c)
 {

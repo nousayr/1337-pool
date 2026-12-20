@@ -6,13 +6,13 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 11:18:39 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/26 11:20:34 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/29 16:21:52 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-const char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
+char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 {
 	size_t	i;
 	size_t	j;
@@ -20,14 +20,14 @@ const char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 	i = 0;
 	j = 0;
 	if (needle[0] == '\0')
-		return (haystack);
+		return ((char *)haystack);
 	while (i < len && haystack[i])
 	{
 		j = 0;
 		while (haystack[i + j] == needle[j] && needle[j] && i + j < len)
 			j++;
 		if (needle[j] == '\0')
-			return (&haystack[i]);
+			return ((char *)(&haystack[i]));
 		i++;
 	}
 	return (NULL);

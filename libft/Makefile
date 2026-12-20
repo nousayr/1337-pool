@@ -3,7 +3,7 @@ NAME = libft.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 AR = ar rcs
-RM = rm -f
+RM = rm -rf
 SRCS =	ft_isalpha.c\
 		ft_isdigit.c\
 		ft_isalnum.c\

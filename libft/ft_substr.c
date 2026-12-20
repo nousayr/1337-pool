@@ -6,7 +6,7 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 18:41:12 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/26 12:14:22 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/29 16:14:17 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,9 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	i = 0;
 	len_s = ft_strlen(s);
 	if (start >= len_s)
-	{
-		str = malloc(1);
-		if (!str)
-			return (NULL);
-		return (str[0] = '\0', str);
-	}
+		return (ft_strdup(""));
+	if (len_s - start < len)
+		len = len_s - start;
 	str = malloc(len + 1);
 	if (!str)
 		return (NULL);

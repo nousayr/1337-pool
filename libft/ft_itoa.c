@@ -6,12 +6,11 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 21:56:43 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/25 21:58:43 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/28 15:38:53 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
-#include <stdio.h>
+#include "libft.h"
 
 static int	len_nbr(int nbr)
 {
@@ -60,10 +59,11 @@ char	*ft_itoa(int n)
 	}
 	return (str);
 }
-// #include <string.h>
 // int main()
 // {
-// 	char *str = ft_itoa(2147483647);
-// 	printf("%s\n", str);
-// 	printf("%ld", strlen(str));
+//     printf("positive : %s\n", ft_itoa(1337));
+//     printf("negative : %s\n", ft_itoa(-1337));
+//     printf("zero : %s\n", ft_itoa(0));
+//     printf("INT_MIN : %s\n", ft_itoa(-2147483648));
+//     printf("INT_MAX : %s\n", ft_itoa(2147483647));
 // }

@@ -6,7 +6,7 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 23:19:49 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/25 23:35:14 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/29 16:33:48 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ int	ft_memcmp(const void *s1, const void *s2, size_t n)
 	unsigned char	*str1;
 	unsigned char	*str2;
 
+	if (!s1 && !s2)
+		return (0);
 	i = 0;
 	str1 = (unsigned char *)s1;
 	str2 = (unsigned char *)s2;
@@ -50,6 +52,6 @@ int	ft_memcmp(const void *s1, const void *s2, size_t n)
 //     str2[0] = 5;
 //     str3[0] = 0;
 //     str4[0] = 0;
-//     // printf("%i\n", memcmp(NULL, NULL, 2));
-//     printf("%i", ft_memcmp(NULL, NULL, 2));
+//     printf("%i\n", memcmp(NULL, NULL, 2));
+//     // printf("%i", ft_memcmp(NULL, NULL, 2));
 // }

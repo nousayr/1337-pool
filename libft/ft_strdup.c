@@ -6,7 +6,7 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 23:49:01 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/25 23:49:51 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/29 15:40:53 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,8 @@ char	*ft_strdup(const char *s1)
 {
 	size_t	len;
 	char	*str;
-	size_t	i;
 
 	len = ft_strlen(s1);
-	i = 0;
 	str = malloc(len + 1);
 	if (!str)
 		return (NULL);

@@ -6,7 +6,7 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 23:09:08 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/25 23:10:48 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/30 14:55:36 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,15 @@
 
 void	ft_lstclear(t_list **lst, void (*del)(void *))
 {
-	t_list	*new;
 	t_list	*site;
 
-	if (!lst)
+	if (!lst && !del)
 		return ;
-	new = *lst;
-	while (new)
+	while (*lst)
 	{
-		if (del && new->content)
-			del(new->content);
-		site = new;
-		new = new->next;
+		del((*lst)->content);
+		site = (*lst);
+		*lst = (*lst)->next;
 		free(site);
 	}
-	*lst = NULL;
 }

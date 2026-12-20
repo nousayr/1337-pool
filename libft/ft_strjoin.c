@@ -6,11 +6,10 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 23:51:13 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/25 23:52:47 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/29 16:27:05 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
 #include "libft.h"
 
 char	*ft_strjoin(char const *s1, char const *s2)
@@ -41,7 +40,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 // #include <stdio.h>
 // int main()
 // {
-//     char *str = ft_strjoin(NULL, NULL);
+//     char *str = ft_strjoin("yahya", NULL);
 //     printf("%s\n", str);
 //     printf("%p", str);
 // }

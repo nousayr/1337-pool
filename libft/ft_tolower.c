@@ -6,9 +6,11 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 11:25:39 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/26 11:26:05 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/28 20:45:30 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "libft.h"
 
 int	ft_tolower(int c)
 {

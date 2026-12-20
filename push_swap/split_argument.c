@@ -1,15 +1,5 @@
 #include "push_swap.h"
-size_t	ft_strlen(const char *s)
-{
-	size_t	i;
 
-	i = 0;
-	while (s[i])
-	{
-		i++;
-	}
-	return (i);
-}
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*str;
@@ -50,18 +40,12 @@ size_t	count_words(char *s)
 	while (s[i])
 	{
 		while (s[i] == ' ' || (s[i] >= 9 && s[i] <= 13))
-		{
 			i++;
-		}
 		start = i;
 		while (s[i] && s[i] != ' ' && !(s[i] >= 9 && s[i] <= 13))
-		{
 			i++;
-		}
 		if (i > start)
-		{
 			count++;
-		}
 	}
 	return (count);
 }
@@ -109,10 +93,14 @@ char	**ft_fill(char *s, char **str)
 char	**ft_split(char *s)
 {
 	char	**str;
+	size_t count;
 
 	if (!s)
 		return (NULL);
-	str = malloc(sizeof(char *) * (count_words(s) + 1));
+	count = count_words(s);
+	if (count == 0)
+		return (NULL);
+	str = malloc(sizeof(char *) * (count + 1));
 	if (!str)
 		return (NULL);
 	return (ft_fill(s, str));

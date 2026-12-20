@@ -6,7 +6,7 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 21:59:51 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/27 14:49:55 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/30 14:54:05 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,15 @@
 
 void	ft_lstadd_back(t_list **lst, t_list *new)
 {
-	t_list	*node;
+	t_list	*last;
 
 	if (!lst || !new)
 		return ;
-	if (*lst)
-	{
-		node = ft_lstlast(*lst);
-		node->next = new;
-	}
-	else
+	if (!*lst)
 	{
 		*lst = new;
+		return ;
 	}
+	last = ft_lstlast(*lst);
+	last->next = new;
 }

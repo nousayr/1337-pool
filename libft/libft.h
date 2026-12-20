@@ -6,7 +6,7 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 18:36:24 by nodellao          #+#    #+#             */
-/*   Updated: 2026/10/26 12:08:44 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/10/29 16:19:47 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,11 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <string.h>
 
 typedef struct s_list
 {
-	void	*content;
-	void	*next;
+	void			*content;
+	struct s_list	*next;
 }			t_list;
 
 int				ft_isalpha(int c);
@@ -42,7 +41,7 @@ char			*ft_strrchr(const char *s, int c);
 int				ft_strncmp(const char *s1, const char *s2, size_t n);
 void			*ft_memchr(const void *s, int c, size_t n);
 int				ft_memcmp(const void *s1, const void *s2, size_t n);
-const char		*ft_strnstr(const char *haystack, const char *needle, \
+char			*ft_strnstr(const char *haystack, const char *needle, \
 size_t len);
 int				ft_atoi(const char *str);
 void			*ft_calloc(size_t count, size_t size);
@@ -57,7 +56,7 @@ char			*ft_strmapi(char const *s, char (*f)(unsigned int, char));
 void			ft_striteri(char *s, void (*f)(unsigned int, char*));
 void			ft_putchar_fd(char c, int fd);
 void			ft_putstr_fd(char *s, int fd);
-void			ft_putendl_fd(char *s, int fd);
+void			ft_putendl_fd(char const *s, int fd);
 void			ft_putnbr_fd(int n, int fd);
 
 t_list			*ft_lstnew(void *content);

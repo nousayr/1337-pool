@@ -1,49 +1,80 @@
 #include "push_swap.h"
 
-int	ft_valid(char *str)
+size_t	ft_strlen(const char *s)
 {
-	int	i;
+	size_t	i;
 
-	if (!str)
-		return (0);
 	i = 0;
-	while ((str[i] == ' ' || (str[i] >= 9 && str[i] <= 13)))
+	while (s[i])
+	{
 		i++;
-	if (str[i] == '+' || str[i] == '-')
+	}
+	return (i);
+}
+
+int ft_strcmp(char *s1, char *s2)
+{
+	size_t i;
+
+	i = 0;
+	while (s1[i] && s2[i])
+	{
+		if (s1[i] != s2[i])
+			return (1);
 		i++;
-	if (!(str[i] >= '0' && str[i] <= '9'))
-		return (0);
-	while (str[i] >= '0' && str[i] <= '9')
-		i++;
-	if (str[i])
+	}
+	if (!s1[i] && !s2[i])
 		return (0);
 	return (1);
 }
 
-int	ft_atoi(char *str, long *val)
+size_t	len_strs(char **s)
 {
-	size_t		i;
-	int			sign;
-	long		valid;
+	size_t	i;
 
 	i = 0;
-	sign = 1;
-	valid = 0;
-	while ((str[i] == ' ' || (str[i] >= 9 && str[i] <= 13)))
-		i++;
-	if (str[i] == '+' || str[i] == '-')
+	if (!s)
+		return (0);
+	while (s[i])
 	{
-		if (str[i] == '-')
-			sign *= -1;
 		i++;
 	}
-	while (str[i] >= '0' && str[i] <= '9')
+	return (i);
+}
+
+
+int node_pos(t_list *a, int index)
+{
+	int pos = 0;
+	while (a)
 	{
-		valid = (valid * 10) + (str[i] - '0');
-		if (sign * valid > 2147483647 || sign * valid < -2147483648)
-			return (0);
-		i++;
+		if (a->index == index)
+		{
+			break;
+		}
+		a = a->next;
+		pos++;
 	}
-	*val = sign * (int)(valid);
-	return (1);
+	return pos;
+}
+
+void pased_index(t_list *a)
+{
+	t_list *save;
+	t_list *tmp;
+	
+	save = a;
+	while (a)
+	{
+		tmp = save;
+		while (tmp)
+		{
+			if (a->content > tmp->content)
+			{
+				(a->index)++;
+			}
+			tmp = tmp->next;
+		}
+		a = a->next;
+	}
 }
