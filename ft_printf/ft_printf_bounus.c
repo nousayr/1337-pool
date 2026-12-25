@@ -2,18 +2,8 @@
 #include "ft_printf.h"
 #include <stdio.h>
 
-void ft_aplicat(char *str)
+void aplic_flags(t_flags flags, int len, int len_nbr)
 {
-    size_t i = 0;
-
-    if (str[i] == '')
-    {
-        /* code */
-    }
-    
-}
-
-int main()
-{
-    printf("%6d", 42);
+    if (flags.dot == 1)
+        aplic_zero_and_poin(len, len_nbr);
 }

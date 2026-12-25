@@ -28,14 +28,14 @@ typedef struct s_flags
     int plus;
     int width;
     int precision;
-}t_flags;
+}   t_flags;
 
 int	ft_printf(char const *str, ...);
-int	ft_putchar(char c);
+int ft_putchar(char c, t_flags flags);
 int	ft_putnbr(long nb);
 int	ft_putnbr_hexa(unsigned long nbr, char up);
 int	ft_putptr(void *ptr);
-int	ft_putstr(char *str);
+int ft_putstr(char *str, t_flags flags);
 char	**ft_split(char const *s, char c);
 
 #endif

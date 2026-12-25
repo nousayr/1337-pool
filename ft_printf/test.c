@@ -13,6 +13,7 @@ void print_list(va_list list)
     printf("%i\n",*((int *)list->reg_save_area));
     printf("\n");
 }
+
 void ft_test(int n, ...)
 {
     int i = 0;
@@ -35,5 +36,5 @@ void ft_test(int n, ...)
 #include <stdio.h>
 int main()
 {
-    printf("%12d", 42);
+	printf("[%s]", "hello");
 }
