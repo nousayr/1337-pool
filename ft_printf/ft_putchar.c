@@ -1,23 +1,23 @@
 
 #include "ft_printf.h"
 
-// void aplic_width_and_minus(int len, int len_nbr)
-// {
-//     while (len_nbr < len)
-//     {
-//         write(1, " ", 1);
-//         len_nbr++;
-//     }
-// }
+void aplic_width_and_minus(int len, int len_nbr)
+{
+    while (len_nbr < len)
+    {
+        write(1, " ", 1);
+        len_nbr++;
+    }
+}
 
-// void aplic_zero_and_poin(int len, int len_nbr)
-// {
-//     while (len_nbr < len)
-//     {
-//         write(1, "0", 1);
-//         len_nbr++;
-//     }
-// }
+void aplic_zero_and_poin(int len, int len_nbr)
+{
+    while (len_nbr < len)
+    {
+        write(1, "0", 1);
+        len_nbr++;
+    }
+}
 
 int ft_putchar(char c, t_flags flags)
 {

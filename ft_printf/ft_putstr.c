@@ -28,13 +28,12 @@ int ft_putstr(char *str, t_flags flags)
     len = 0;
     while (str[len])
         len++;
-    if (flags.width > 0 && flags.minus == 0)
-        aplic_width_and_minus(flags.width, len - flags.precision + 1);
     if (flags.dot == 1)
-        write(1, str, flags.precision);
-    else
-        write(1, str, len);
-    if (flags.minus == 1)
-        aplic_width_and_minus(flags.width, len - flags.precision + 1);
+        len = flags.precision;
+    if (flags.width >= 1 && flags.minus == 0)
+        aplic_width_and_minus(flags.width, len);
+    write(1, str, len);
+    if(flags.minus == 1)
+        aplic_width_and_minus(flags.width, len);
     return (len);
 }
