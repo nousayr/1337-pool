@@ -46,7 +46,7 @@ int	ft_putnbr(long nb)
 	return (len);
 }
 
-int	ft_putnbr_hexa(unsigned long nbr, char up)
+int	ft_putnbr_hexa(unsigned long nbr, char c)
 {
 	int		len;
 	int		mod;
@@ -55,13 +55,13 @@ int	ft_putnbr_hexa(unsigned long nbr, char up)
 
 	mod = 0;
 	len = 0;
-	if (up == 'X')
+	if (c == 'X')
 		base = "0123456789ABCDEF";
 	else
 		base = "0123456789abcdef";
 	if (nbr > 15)
 	{
-		aux = ft_putnbr_hexa((nbr / 16), up);
+		aux = ft_putnbr_hexa((nbr / 16), c);
 		if (aux == -1)
 			return (-1);
 		len += aux;

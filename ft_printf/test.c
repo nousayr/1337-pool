@@ -36,40 +36,6 @@ void ft_test(int n, ...)
 #include <stdio.h>
 int main()
 {
-	printf("%i", printf("[%7s]\n", "hello"));
-}
-
-
-
-static int	ft_mang_null(t_flags flags)
-{
-	char	*s;
-	int		len;
-	int		count;
-	int		check;
-
-	if (flags.dot == 1 && flags.precision < 6)
-		return (pading_space(flags.width));
-	s = "(null)";
-	len = 6;
-	count = 0;
-	if (flags.width > len && flags.minus == 0)
-	{
-		check = pading_space(flags.width - len);
-		if (check == -1)
-			return (-1);
-		count += check;
-	}
-	check = write(1, s, len);
-	if (check == -1)
-		return (-1);
-	count += check;
-	if (flags.minus == 1 && flags.width > len)
-	{
-		check = pading_space(flags.width - len);
-		if (check == -1)
-			return (-1);
-		count += check;
-	}
-	return (count);
+	int n;
+	printf("%i", printf("[%.17p]\n", &n));
 }

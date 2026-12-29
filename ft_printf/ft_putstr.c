@@ -1,7 +1,6 @@
 
 #include "ft_printf.h"
 
-
 int	pading_space(int len)
 {
 	int	count;

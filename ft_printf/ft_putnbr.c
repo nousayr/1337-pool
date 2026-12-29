@@ -1,89 +1,5 @@
 
 #include "ft_printf.h"
-// #include <stdio.h>
-
-// void aplic_width_and_minus(int len, int len_nbr)
-// {
-//     while (len_nbr < len)
-//     {
-//         write(1, " ", 1);
-//         len_nbr++;
-//     }
-// }
-
-// void aplic_zero_and_poin(int len, int len_nbr)
-// {
-//     while (len_nbr < len)
-//     {
-//         write(1, "0", 1);
-//         len_nbr++;
-//     }
-// }
-
-// size_t len_nbr(long nbr)
-// {
-//     size_t len_nbr;
-
-//     len_nbr = 0;
-//     if (nbr <= 0)
-//     {
-//         len_nbr++;
-//         nbr *= -1;
-//     }
-//     while (nbr > 0)
-//     {
-//         nbr /= 10;
-//         len_nbr++;
-//     }
-//     return (len_nbr);
-// }
-
-// void ft_printnbr(long nbr)
-// {
-//     char c;
-//     if (nbr < 0)
-//     {
-//         nbr *= -1;
-//         write(1, "-", 1);
-//         ft_printnbr(nbr);
-//     }
-//     else if (nbr > 9)
-//     {
-//         c = nbr % 10 + '0';
-//         ft_printnbr(nbr / 10);
-//         write(1, &c, 1);
-//     }
-//     else
-//     {
-//         c = nbr % 10 + '0';
-//         write(1, &c, 1);
-//     }
-// }
-
-// int ft_putnbr(long nbr, t_flags flags)
-// {
-//     int len;
-
-//     len = len_nbr(nbr);
-//     if (flags.plus == 1 && nbr >= 0)
-//         write(1, "+", 1);
-//     else if (flags.space == 1 && nbr >= 0)
-//         write(1, " ", 1);
-//     if (flags.minus == 0)
-//         aplic_width_and_minus(flags.width, flags.precision);
-//     if (nbr < 0)
-//     {
-//         write(1, "-", 1);
-//         nbr *= -1;
-//     }
-//     aplic_zero_and_poin(flags.precision, len);
-//     ft_printnbr(nbr);
-//     if (flags.minus == 1)
-//         aplic_width_and_minus(flags.width, flags.precision);
-// }
-
-
-
 
 int	pading_space(int len)
 {
@@ -111,7 +27,7 @@ int	pading_zero(int len)
 	return (count);
 }
 
-size_t	len_nbr(long nbr)
+size_t	len_nbr(long nbr, int base)
 {
 	size_t	len;
 
@@ -120,7 +36,7 @@ size_t	len_nbr(long nbr)
 	len = 0;
 	while (nbr > 0)
 	{
-		nbr /= 10;
+		nbr /= base;
 		len++;
 	}
 	return (len);
@@ -157,7 +73,7 @@ void mang_sign(char *sign, long *nbr, int *digits_len, t_flags flags)
 	if (flags.dot == 1 && flags.precision == 0 && *nbr == 0)
 		*digits_len = 0;
 	else
-		*digits_len = len_nbr(*nbr);
+		*digits_len = len_nbr(*nbr, 10);
 }
 
 int	ft_putnbr(long nbr, t_flags flags)
