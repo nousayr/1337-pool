@@ -46,12 +46,12 @@ int	ft_manag(char c, va_list *list, t_flags *flags)
 	(void)flags;
 	// if (c == 'c')
 	// 	return (ft_putchar(va_arg(*list, int), *flags));
-	if (c == 'u')
-		return (ft_putnbr((long)va_arg(*list, unsigned int), *flags));
-	else if ((c == 'i') || (c == 'd'))
-		return (ft_putnbr((long)va_arg(*list, int), *flags));
-	// else if (c == 's')
-	// 	return (ft_putstr(va_arg(*list, char *), *flags));
+	// if (c == 'u')
+	// 	return (ft_putnbr((long)va_arg(*list, unsigned int), *flags));
+	// else if ((c == 'i') || (c == 'd'))
+	// 	return (ft_putnbr((long)va_arg(*list, int), *flags));
+	if (c == 's')
+		return (ft_putstr(va_arg(*list, char *), *flags));
 	// else if (c == 'x' || c == 'X')
 	// 	return (ft_putnbr_hexa(va_arg(*list, unsigned int), c));
 	// else if (c == 'p')
@@ -108,77 +108,78 @@ int	ft_printf(char const *str, ...)
 	return (va_end(vargs), len);
 }
 
-// int main()
+int main()
+{
+	ft_printf("[%-7.5s]\n", NULL);
+	printf("[%-7.5s]\n", NULL);
+}
+
+// #include <stdio.h>
+// #include <limits.h>
+// #include <string.h>
+
+// int	ft_printf(const char *format, ...);
+
+// static void	run_case(const char *fmt, int val)
 // {
-// 	printf("%i", ft_printf("[%-7.4i]\n", 133));
+// 	char	out_std[256];
+// 	char	out_ft[256];
+// 	int		r_std;
+// 	int		r_ft;
+
+// 	FILE *f_std = tmpfile();
+// 	FILE *f_ft = tmpfile();
+// 	int old_stdout = dup(1);
+
+// 	fflush(stdout);
+// 	dup2(fileno(f_std), 1);
+// 	r_std = printf(fmt, val);
+// 	fflush(stdout);
+
+// 	dup2(fileno(f_ft), 1);
+// 	r_ft = ft_printf(fmt, val);
+// 	fflush(stdout);
+
+// 	dup2(old_stdout, 1);
+// 	close(old_stdout);
+
+// 	rewind(f_std);
+// 	rewind(f_ft);
+// 	memset(out_std, 0, sizeof(out_std));
+// 	memset(out_ft, 0, sizeof(out_ft));
+// 	fread(out_std, 1, sizeof(out_std) - 1, f_std);
+// 	fread(out_ft, 1, sizeof(out_ft) - 1, f_ft);
+// 	fclose(f_std);
+// 	fclose(f_ft);
+
+// 	if (r_std != r_ft || strcmp(out_std, out_ft) != 0)
+// 	{
+// 		printf("FAIL | fmt=\"%s\" | val=%d\n", fmt, val);
+// 		printf("  std (%d): [%s]\n", r_std, out_std);
+// 		printf("  ft  (%d): [%s]\n", r_ft, out_ft);
+// 	}
 // }
 
-#include <stdio.h>
-#include <limits.h>
-#include <string.h>
+// int	main(void)
+// {
+// 	const char *fmts[] = {
+// 		"%i", "%+i", "% i", "%-i", "%0i",
+// 		"%6i", "%-6i", "%06i", "%+6i", "% 6i",
+// 		"%+06i", "% 06i", "%-+6i", "%- 6i", "%-06i",
+// 		"%.0i", "%.1i", "%.3i", "%.5i",
+// 		"%+.0i", "% .0i", "%-.0i", "%0.0i",
+// 		"%6.0i", "%6.3i", "%6.5i", "%06.3i", "%07.5i",
+// 		"%-6.3i", "%-6.5i", "%+6.3i", "% 6.3i",
+// 		"%+06.3i", "% 06.3i", "%-+6.3i", "%-06.3i",
+// 		"%12.8i", "%-12.8i", "%+12.8i", "% 12.8i",
+// 		NULL
+// 	};
+// 	int vals[] = {0, 1, -1, 12, -12, 42, -42, 123456, -123456, 2147483647, -2147483648};
 
-int	ft_printf(const char *format, ...);
+// 	for (int i = 0; fmts[i]; i++)
+// 		for (int j = 0; j < (int)(sizeof(vals) / sizeof(vals[0])); j++)
+// 			run_case(fmts[i], vals[j]);
 
-static void	run_case(const char *fmt, int val)
-{
-	char	out_std[256];
-	char	out_ft[256];
-	int		r_std;
-	int		r_ft;
-
-	FILE *f_std = tmpfile();
-	FILE *f_ft = tmpfile();
-	int old_stdout = dup(1);
-
-	fflush(stdout);
-	dup2(fileno(f_std), 1);
-	r_std = printf(fmt, val);
-	fflush(stdout);
-
-	dup2(fileno(f_ft), 1);
-	r_ft = ft_printf(fmt, val);
-	fflush(stdout);
-
-	dup2(old_stdout, 1);
-	close(old_stdout);
-
-	rewind(f_std);
-	rewind(f_ft);
-	memset(out_std, 0, sizeof(out_std));
-	memset(out_ft, 0, sizeof(out_ft));
-	fread(out_std, 1, sizeof(out_std) - 1, f_std);
-	fread(out_ft, 1, sizeof(out_ft) - 1, f_ft);
-	fclose(f_std);
-	fclose(f_ft);
-
-	if (r_std != r_ft || strcmp(out_std, out_ft) != 0)
-	{
-		printf("FAIL | fmt=\"%s\" | val=%d\n", fmt, val);
-		printf("  std (%d): [%s]\n", r_std, out_std);
-		printf("  ft  (%d): [%s]\n", r_ft, out_ft);
-	}
-}
-
-int	main(void)
-{
-	const char *fmts[] = {
-		"%i", "%+i", "% i", "%-i", "%0i",
-		"%6i", "%-6i", "%06i", "%+6i", "% 6i",
-		"%+06i", "% 06i", "%-+6i", "%- 6i", "%-06i",
-		"%.0i", "%.1i", "%.3i", "%.5i",
-		"%+.0i", "% .0i", "%-.0i", "%0.0i",
-		"%6.0i", "%6.3i", "%6.5i", "%06.3i", "%07.5i",
-		"%-6.3i", "%-6.5i", "%+6.3i", "% 6.3i",
-		"%+06.3i", "% 06.3i", "%-+6.3i", "%-06.3i",
-		"%12.8i", "%-12.8i", "%+12.8i", "% 12.8i",
-		NULL
-	};
-	int vals[] = {0, 1, -1, 12, -12, 42, -42, 123456, -123456, 2147483647, -2147483648};
-
-	for (int i = 0; fmts[i]; i++)
-		for (int j = 0; j < (int)(sizeof(vals) / sizeof(vals[0])); j++)
-			run_case(fmts[i], vals[j]);
-
-	printf("Done.\n");
-	return (0);
-}
+// 	printf("Done.\n");
+// 	return (0);
+// }

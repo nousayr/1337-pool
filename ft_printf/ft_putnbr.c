@@ -111,7 +111,7 @@ int	pading_zero(int len)
 	return (count);
 }
 
-static size_t	len_nbr(long nbr)
+size_t	len_nbr(long nbr)
 {
 	size_t	len;
 
@@ -126,7 +126,7 @@ static size_t	len_nbr(long nbr)
 	return (len);
 }
 
-static int	ft_print_nbr(long nbr)
+int	ft_print_nbr(long nbr)
 {
 	char	c;
 	int		count;

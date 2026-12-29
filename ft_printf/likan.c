@@ -6,7 +6,7 @@
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 07:33:33 by nodellao          #+#    #+#             */
-/*   Updated: 2026/12/28 07:33:52 by nodellao         ###   ########.fr       */
+/*   Updated: 2026/12/28 09:09:06 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,4 +15,10 @@
 void	test(char c, char d, char e, char f, char g)
 {
 	return ;
+}
+
+int main()
+{
+	char c = 24;
+	printf("%i", c>>2);
 }
