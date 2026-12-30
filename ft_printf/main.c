@@ -1,5 +1,7 @@
 #include "ft_printf.h"
 #include <stdio.h>
+#include <unistd.h>
+#include <fcntl.h>
 
 int	ft_is_specifier(char c)
 {
@@ -50,12 +52,12 @@ int	ft_manag(char c, va_list *list, t_flags *flags)
 	// 	return (ft_putnbr((long)va_arg(*list, unsigned int), *flags));
 	// else if ((c == 'i') || (c == 'd'))
 	// 	return (ft_putnbr((long)va_arg(*list, int), *flags));
-	if (c == 's')
-		return (ft_putstr(va_arg(*list, char *), *flags));
+	// if (c == 's')
+	// 	return (ft_putstr(va_arg(*list, char *), *flags));
 	// else if (c == 'x' || c == 'X')
 	// 	return (ft_putnbr_hexa(va_arg(*list, unsigned int), c));
-	// else if (c == 'p')
-	// 	return (ft_putptr(va_arg(*list, void *)));
+	if (c == 'p')
+		return (ft_putadd((unsigned long)va_arg(*list, void *), *flags));
 	// else if (c == '%')
 	// 	return (ft_putchar('%'));
 	// return (ft_putchar('%') + ft_putchar(c));
@@ -110,8 +112,9 @@ int	ft_printf(char const *str, ...)
 
 int main()
 {
-	ft_printf("[%-7.5s]\n", NULL);
-	printf("[%-7.5s]\n", NULL);
+	int i = 0;
+	i = ft_printf("[%-7.15p]\n", "hell");
+	printf("[%-7.15p]\n", "hell");
 }
 
 // #include <stdio.h>

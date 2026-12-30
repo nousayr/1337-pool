@@ -76,13 +76,13 @@ void mang_sign(char *sign, long *nbr, int *digits_len, t_flags flags)
 		*digits_len = len_nbr(*nbr, 10);
 }
 
-int	ft_putnbr(long nbr, t_flags flags)
+int	ft_putnbr_last(long nbr, t_flags flags)
 {
-	char			sign;
-	int				digits_len;
-	int				len_zeros;
-	int				len_spaces;
-	int				count;
+	char sign;
+	int	digits_len;
+	int	len_zeros;
+	int	len_spaces;
+	int	count;
 
 	count = 0;
     mang_sign(&sign, &nbr, &digits_len, flags);
@@ -104,4 +104,32 @@ int	ft_putnbr(long nbr, t_flags flags)
 	if (flags.minus == 1)
 		count += pading_space(len_spaces);
 	return (count);
+}
+
+
+int ft_putnbr(long nbr, t_flags flags)
+{
+	char sign;
+	int	digits_len;
+	int	len_zeros;
+	int	len_spaces;
+	int	count;
+
+    sign = 0;
+	if (nbr < 0)
+	{
+		sign = '-';
+		nbr = -(nbr);
+	}
+	else
+	{
+		if (flags.plus == 1)
+			sign = '+';
+		else if (flags.space == 1)
+			sign = ' ';
+	}
+	if (flags.dot == 1 && flags.precision == 0 && nbr == 0)
+		digits_len = 0;
+	else
+		digits_len = len_nbr(nbr, 10);
 }

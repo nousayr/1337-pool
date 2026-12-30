@@ -26,19 +26,29 @@ int	pading_zero(int len)
 	}
 	return (count);
 }
-
-int ft_putchar(char c, t_flags flags)
+int	ft_putchar(char c, t_flags flags)
 {
-    int count;
-    int check;
+	int	count;
+	int	check;
 
-    if (flags.width > 0 && flags.minus == 0)
-        count += pading_space(flags.width - 1);
-    check = write(1, &c, 1);
-    if (check == -1)
-        return (-1);
-    check += check;
-    if (flags.minus == 1)
-        count += pading_space(flags.width - 1);
-    return (count);
+	count = 0;
+	if (flags.width > 1 && flags.minus == 0)
+	{
+		check = pading_space(flags.width - 1);
+		if (check == -1)
+			return (-1);
+		count += check;
+	}
+	check = write(1, &c, 1);
+	if (check == -1)
+		return (-1);
+	count += check;
+	if (flags.width > 1 && flags.minus == 1)
+	{
+		check = pading_space(flags.width - 1);
+		if (check == -1)
+			return (-1);
+		count += check;
+	}
+	return (count);
 }

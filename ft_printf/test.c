@@ -37,5 +37,5 @@ void ft_test(int n, ...)
 int main()
 {
 	int n;
-	printf("%i", printf("[%.17p]\n", &n));
+	printf("%i", printf("[%07s]\n", "hello"));
 }
