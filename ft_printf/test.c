@@ -27,15 +27,25 @@ void ft_test(int n, ...)
         i++;
     }
 }
+#include <stdio.h>
+#include <unistd.h>
+#include <fcntl.h>
+
 // int main()
 // {
-//     int c = 1;
-//     ft_test(c, 9, 1, 2, 3, 4, 5, 6);
+// 	int i = 0;
+// 	close(1);
+// 	if ((i += write(1, "h", 1)) == -1)
+// 	{
+// 		open("/dev/pts/0", O_RDWR);
+// 		printf("%i", 5);
+// 	}
+	
 // }
 
 #include <stdio.h>
 int main()
 {
 	int n;
-	printf("%i", printf("[%07s]\n", "hello"));
+	printf("%i", printf("[%.i]\n", 0));
 }

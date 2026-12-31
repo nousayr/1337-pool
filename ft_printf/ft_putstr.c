@@ -67,8 +67,6 @@ int ft_putstr_last(char *str, t_flags flags, int *len, int *count)
 {
     int check;
 
-    if (!str)
-        return (ft_mang_null(flags, *count));
     while (str[*len])
         *len++;
     if (flags.dot == 1 && flags.precision < *len)
@@ -97,5 +95,7 @@ int ft_putstr(char *str, t_flags flags)
     int len;
     int count;
 
+    if (!str)
+        return (ft_mang_null(flags, count));
     return(ft_putstr_last(str, flags, &len, &count));
 }

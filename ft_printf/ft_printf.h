@@ -36,6 +36,5 @@ int ft_putnbr(long nbr, t_flags flags);
 int	ft_putnbr_hexa(unsigned long nbr, char up);
 int ft_putadd(unsigned long add, t_flags flags);
 int ft_putstr(char *str, t_flags flags);
-char	**ft_split(char const *s, char c);
 
 #endif
