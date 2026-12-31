@@ -30,11 +30,25 @@ typedef struct s_flags
     int precision;
 }   t_flags;
 
+typedef struct s_variabls
+{
+    int count;
+    int check;
+    char sign;
+    int len_digits;
+    int len_zeros;
+    int len_space;
+}   t_variable;
+
+
 int	ft_printf(char const *str, ...);
-int ft_putchar(char c, t_flags flags);
-int ft_putnbr(long nbr, t_flags flags);
-int	ft_puthex(unsigned int nbr, char c, t_flags flags);
-int ft_putadd(unsigned long add, t_flags flags);
-int ft_putstr(char *str, t_flags flags);
+int ft_putchar(char c, t_flags flags, t_variable val);
+int ft_putnbr(long nbr, t_flags flags, t_variable val);
+int	ft_puthex(unsigned int nbr, char c, t_flags flags, t_variable val);
+int ft_putadd(unsigned long add, t_flags flags, t_variable val);
+int ft_putstr(char *str, t_flags flags, t_variable val);
+int	pading_space(int len);
+int	pading_zero(int len);
+size_t	len_nbr(long nbr, int base);
 
 #endif

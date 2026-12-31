@@ -1,116 +1,100 @@
-
 #include "ft_printf.h"
-
-int	pading_space(int len)
-{
-	int	count;
-    int check;
-
-	count = 0;
-	while (len > 0)
-	{
-        check = write(1, " ", 1);
-        if (check == -1)
-            return (-1);
-        count += check;
-		len--;
-	}
-	return (count);
-}
-
-int	pading_zero(int len)
-{
-	int	count;
-    int check;
-
-	count = 0;
-	while (len > 0)
-	{
-        check = write(1, "0", 1);
-        if (check == -1)
-            return (-1);
-        count += check;
-		len--;
-	}
-	return (count);
-}
-
-size_t	len_nbr(long nbr, int base)
-{
-	size_t	len;
-
-	if (nbr == 0)
-		return (1);
-	len = 0;
-	while (nbr > 0)
-	{
-		nbr /= base;
-		len++;
-	}
-	return (len);
-}
 
 int	ft_print_nbr(long nbr)
 {
 	char	c;
 	int		count;
+	int		check;
 
 	count = 0;
 	if (nbr > 9)
-		count += ft_print_nbr(nbr / 10);
-	c = (nbr % 10) + '0';
-	count += write(1, &c, 1);
-	return (count);
-}
-
-int	ft_putnbr_last(long nbr, t_flags flags, char sign, int *digits_len)
-{
-	int	len_zeros;
-	int	len_spaces;
-	int	count;
-
-	count = 0;
-    len_zeros = 0;
-	if (flags.dot == 1 && flags.precision > *digits_len)
-		len_zeros = flags.precision - *digits_len;
-	len_spaces = flags.width - ((sign != 0) + len_zeros + *digits_len);
-	if (len_spaces < 0)
-		len_spaces = 0;
-	if (flags.minus == 0 && (flags.zero == 0 || flags.dot == 1))
-		count += pading_space(len_spaces);
-	if (sign != 0)
-		count += write(1, &sign, 1);
-	if (flags.minus == 0 && flags.zero == 1 && flags.dot == 0)
-		count += pading_zero(len_spaces);
-	count += pading_zero(len_zeros);
-	if (*digits_len > 0)
-		count += ft_print_nbr(nbr);
-	if (flags.minus == 1)
-		count += pading_space(len_spaces);
-	return (count);
-}
-
-int ft_putnbr(long nbr, t_flags flags)
-{
-	char sign;
-	int	digits_len;
-
-    sign = 0;
-	if (nbr < 0)
 	{
-		sign = '-';
-		nbr = -(nbr);
+		check = ft_print_nbr(nbr / 10);
+		if (check == -1)
+			return (-1);
+		count += check;
+	}
+	c = (nbr % 10) + '0';
+	check = write(1, &c, 1);
+	if (check == -1)
+		return (-1);
+	count += 1;
+	return (count);
+}
+
+static void	manag_sign(long *nbr, t_flags flags, t_variable *val)
+{
+	val->sign = 0;
+	if (*nbr < 0)
+	{
+		val->sign = '-';
+		*nbr = -(*nbr);
 	}
 	else
 	{
 		if (flags.plus == 1)
-			sign = '+';
+			val->sign = '+';
 		else if (flags.space == 1)
-			sign = ' ';
+			val->sign = ' ';
 	}
-	if (flags.dot == 1 && flags.precision == 0 && nbr == 0)
-		digits_len = 0;
+	if (flags.dot == 1 && flags.precision == 0 && *nbr == 0)
+		val->len_digits = 0;
 	else
-		digits_len = len_nbr(nbr, 10);
-	return(ft_putnbr_last( nbr, flags, sign, &digits_len));
+		val->len_digits = len_nbr(*nbr, 10);
 }
+
+static int	ft_putnbr_last(long nbr, t_flags flags, t_variable *val)
+{
+	if (flags.minus == 0 && flags.zero == 1 && flags.dot == 0)
+	{
+		val->check = pading_zero(val->len_space);
+		if (val->check == -1)
+			return (-1);
+		val->count += val->check;
+	}
+	val->check = pading_zero(val->len_zeros);
+	if (val->check == -1)
+		return (-1);
+	val->count += val->check;
+	if (val->len_digits > 0)
+	{
+		if ((val->check = ft_print_nbr(nbr)) == -1)
+			return (-1);
+		val->count += val->check;
+	}
+	if (flags.minus == 1)
+	{
+		val->check = pading_space(val->len_space);
+		if (val->check == -1)
+			return (-1);
+		val->count += val->check;
+	}
+	return (val->count);
+}
+
+int	ft_putnbr(long nbr, t_flags flags, t_variable val)
+{
+	manag_sign(&nbr, flags, &val);
+	if (flags.dot == 1 && flags.precision > val.len_digits)
+		val.len_zeros = flags.precision - val.len_digits;
+	val.len_space = flags.width - ((val.sign != 0) + val.len_zeros
+			+ val.len_digits);
+	if (val.len_space < 0)
+		val.len_space = 0;
+	if (flags.minus == 0 && (flags.zero == 0 || flags.dot == 1))
+	{
+		val.check = pading_space(val.len_space);
+		if (val.check == -1)
+			return (-1);
+		val.count += val.check;
+	}
+	if (val.sign != 0)
+	{
+		val.check = write(1, &val.sign, 1);
+		if (val.check == -1)
+			return (-1);
+		val.count += val.check;
+	}
+	return (ft_putnbr_last(nbr, flags, &val));
+}
+

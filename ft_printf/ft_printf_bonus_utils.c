@@ -26,3 +26,19 @@ int	pading_zero(int len)
 	}
 	return (count);
 }
+
+
+size_t	len_nbr(long nbr, int base)
+{
+	size_t	len;
+
+	if (nbr == 0)
+		return (1);
+	len = 0;
+	while (nbr > 0)
+	{
+		nbr /= base;
+		len++;
+	}
+	return (len);
+}

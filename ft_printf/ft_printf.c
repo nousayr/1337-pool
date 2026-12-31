@@ -1,4 +1,3 @@
-
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
@@ -6,13 +5,10 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: nodellao <nodellao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 18:50:41 by nodellao          #+#    #+#             */
-/*   Updated: 2026/12/16 18:50:42 by nodellao         ###   ########.fr       */
+/*   Created: 2026/12/31 09:21:44 by nodellao          #+#    #+#             */
+/*   Updated: 2026/12/31 15:36:12 by nodellao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "ft_printf.h"
-#include <stdio.h>
 
 #include "ft_printf.h"
 
@@ -22,7 +18,7 @@ int	ft_is_specifier(char c)
 		|| c == 'i' || c == 'u' || c == 'x' || c == 'X' || c == '%');
 }
 
-static void	ft_parse_precision(const char **str, t_flags *flags)
+static	void	ft_parse_precision(const char **str, t_flags *flags)
 {
 	flags->dot = 1;
 	(*str)++;
@@ -62,18 +58,21 @@ void	ft_parse_flags(const char **str, t_flags *flags)
 
 int	ft_manag(char c, va_list *list, t_flags *flags)
 {
+	t_variable val;
+
+	val = (t_variable){0};
 	if (c == 'c')
-		return (ft_putchar(va_arg(*list, int), *flags));
+		return (ft_putchar(va_arg(*list, int), *flags, val));
 	else if (c == 'u')
-		return (ft_putnbr(va_arg(*list, unsigned int), *flags));
+		return (ft_putnbr(va_arg(*list, unsigned int), *flags, val));
 	else if ((c == 'i') || (c == 'd'))
-		return (ft_putnbr(va_arg(*list, int), *flags));
+		return (ft_putnbr(va_arg(*list, int), *flags, val));
 	else if (c == 's')
-		return (ft_putstr(va_arg(*list, char *), *flags));
+		return (ft_putstr(va_arg(*list, char *), *flags, val));
 	else if (c == 'x' || c == 'X')
-		return (ft_puthex(va_arg(*list, unsigned int), c, *flags));
+		return (ft_puthex(va_arg(*list, unsigned int), c, *flags, val));
 	else if (c == 'p')
-		return (ft_putptr(va_arg(*list, void *)));
+		return (ft_putadd((unsigned long)va_arg(*list, void *), *flags, val));
 	else if (c == '%')
 		return (write(1, "%", 1));
 	return (write(1, "%", 1) + write(1, &c, 1));
@@ -125,9 +124,9 @@ int	ft_printf(char const *str, ...)
 	return (va_end(vargs), len);
 }
 
-int	main(void)
-{
-	ft_printf("[%5.3s]\n", "hello");
-	printf("[%5.3s]", "hello");
-	return (0);
-}
+// int	main(void)
+// {
+// 	ft_printf("[%5.3s]\n", "hello");
+// 	printf("[%5.3s]", "hello");
+// 	return (0);
+// }

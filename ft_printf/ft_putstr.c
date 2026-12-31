@@ -1,101 +1,57 @@
 
 #include "ft_printf.h"
 
-int	pading_space(int len)
+static int ft_mang_null(t_flags flags, t_variable val)
 {
-	int	count;
-    int check;
-
-	count = 0;
-	while (len > 0)
-	{
-        check = write(1, " ", 1);
-        if (check == -1)
-            return (-1);
-        count += check;
-		len--;
-	}
-	return (count);
-}
-
-int	pading_zero(int len)
-{
-	int	count;
-    int check;
-
-	count = 0;
-	while (len > 0)
-	{
-        check = write(1, "0", 1);
-        if (check == -1)
-            return (-1);
-        count += check;
-		len--;
-	}
-	return (count);
-}
-
-int ft_mang_null(t_flags flags, int count)
-{
-    int len;
-    int check;
-
-    len = 6;
-    check = 0;
+    val.len_digits = 6;
 	if (flags.dot == 1 && flags.precision < 6)
 		return (pading_space(flags.width));
-    if (flags.width > len && flags.minus == 0)        
-    check = pading_space(flags.width - len);
-    if (check == -1)
-        return (-1);
-    count += check;
-    check = write(1, "(null)", 6);
-    if (check == -1)
-        return (-1);
-    count += check;
-    if(flags.minus == 1 && flags.width > len)
+    if (flags.width > val.len_digits && flags.minus == 0)
     {
-        check = pading_space(flags.width - len);
-        if (check == -1)
+        val.check = pading_space(flags.width - val.len_digits);
+        if (val.check == -1)
             return (-1);
-        count += check;
+        val.count += val.check;
     }
-    return (count);
+    val.check = write(1, "(null)", 6);
+    if (val.check == -1)
+        return (-1);
+    val.count += val.check;
+    if(flags.minus == 1 && flags.width > val.len_digits)
+    {
+        val.check = pading_space(flags.width - val.len_digits);
+        if (val.check == -1)
+            return (-1);
+        val.count += val.check;
+    }
+    return (val.count);
 }
 
-int ft_putstr_last(char *str, t_flags flags, int *len, int *count)
+int ft_putstr(char *str, t_flags flags, t_variable val)
 {
-    int check;
-
-    while (str[*len])
-        *len++;
-    if (flags.dot == 1 && flags.precision < *len)
-        *len = flags.precision;
-    if (flags.width > *len && flags.minus == 0)
-    {
-        check = pading_space(flags.width - *len);
-        if (check == -1)
-            return (-1);
-    }
-    *count += check;
-    check = write(1, str, *len);
-    if (check == -1)
-        return (-1);
-    *count += check;
-    if(flags.minus == 1 && flags.width > *len)
-        check = pading_space(flags.width - *len);
-    if (check == -1)
-        return (-1);
-    *count += check;
-    return (*count);
-}
-
-int ft_putstr(char *str, t_flags flags)
-{
-    int len;
-    int count;
-
     if (!str)
-        return (ft_mang_null(flags, count));
-    return(ft_putstr_last(str, flags, &len, &count));
+        return (ft_mang_null(flags, val));
+    while (str[val.len_digits])
+        val.len_digits++;
+    if (flags.dot == 1 && flags.precision < val.len_digits)
+        val.len_digits = flags.precision;
+    if (flags.width > val.len_digits && flags.minus == 0)
+    {
+        val.check = pading_space(flags.width - val.len_digits);
+        if (val.check == -1)
+            return (-1);
+    }
+    val.count += val.check;
+    val.check = write(1, str, val.len_digits);
+    if (val.check == -1)
+        return (-1);
+    val.count += val.check;
+    if(flags.minus == 1 && flags.width > val.len_digits)
+    {
+        val.check = pading_space(flags.width - val.len_digits);
+        if (val.check == -1)
+            return (-1);
+        val.count += val.check;
+    }
+    return (val.count);
 }
