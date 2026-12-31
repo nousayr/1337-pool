@@ -14,14 +14,23 @@
 #include "ft_printf.h"
 #include <stdio.h>
 
-
 #include "ft_printf.h"
-#include <stdio.h>
 
 int	ft_is_specifier(char c)
 {
 	return (c == 'c' || c == 's' || c == 'p' || c == 'd'
 		|| c == 'i' || c == 'u' || c == 'x' || c == 'X' || c == '%');
+}
+
+static void	ft_parse_precision(const char **str, t_flags *flags)
+{
+	flags->dot = 1;
+	(*str)++;
+	while (**str >= '0' && **str <= '9')
+	{
+		flags->precision = flags->precision * 10 + (**str - '0');
+		(*str)++;
+	}
 }
 
 void	ft_parse_flags(const char **str, t_flags *flags)
@@ -42,14 +51,7 @@ void	ft_parse_flags(const char **str, t_flags *flags)
 			flags->width = flags->width * 10 + (**str - '0');
 		else if (**str == '.')
 		{
-			flags->dot = 1;
-			flags->precision = 0;
-			(*str)++;
-			while (**str >= '0' && **str <= '9')
-			{
-				flags->precision = flags->precision * 10 + (**str - '0');
-				(*str)++;
-			}
+			ft_parse_precision(str, flags);
 			continue ;
 		}
 		else
@@ -60,34 +62,39 @@ void	ft_parse_flags(const char **str, t_flags *flags)
 
 int	ft_manag(char c, va_list *list, t_flags *flags)
 {
-	(void)flags;
 	if (c == 'c')
 		return (ft_putchar(va_arg(*list, int), *flags));
-	// else if (c == 'u')
-	// 	return (ft_putnbr(va_arg(*list, unsigned int)));
-	// else if ((c == 'i') || (c == 'd'))
-	// 	return (ft_putnbr(va_arg(*list, int)));
+	else if (c == 'u')
+		return (ft_putnbr(va_arg(*list, unsigned int), *flags));
+	else if ((c == 'i') || (c == 'd'))
+		return (ft_putnbr(va_arg(*list, int), *flags));
 	else if (c == 's')
 		return (ft_putstr(va_arg(*list, char *), *flags));
-	// else if (c == 'x' || c == 'X')
-	// 	return (ft_putnbr_hexa(va_arg(*list, unsigned int), c));
-	// else if (c == 'p')
-	// 	return (ft_putptr(va_arg(*list, void *)));
-	// else if (c == '%')
-	// 	return (ft_putchar('%'));
-	// return (ft_putchar('%') + ft_putchar(c));
+	else if (c == 'x' || c == 'X')
+		return (ft_puthex(va_arg(*list, unsigned int), c, *flags));
+	else if (c == 'p')
+		return (ft_putptr(va_arg(*list, void *)));
+	else if (c == '%')
+		return (write(1, "%", 1));
+	return (write(1, "%", 1) + write(1, &c, 1));
 }
 
-void	print_flags(t_flags flags)
+static int	ft_handle_format(const char **str, va_list *vargs)
 {
-	printf("dot: %i\n", flags.dot);
-	printf("precision: %i\n", flags.precision);
-	printf("hash: %i\n", flags.hash);
-	printf("minus: %i\n", flags.minus);
-	printf("plus: %i\n", flags.plus);
-	printf("space: %i\n", flags.space);
-	printf("width: %i\n", flags.width);
-	printf("zero: %i\n", flags.zero);
+	t_flags	flags;
+	int		check;
+
+	(*str)++;
+	if (!**str)
+		return (-1);
+	flags = (t_flags){0};
+	ft_parse_flags(str, &flags);
+	if (!**str)
+		return (-1);
+	check = ft_manag(**str, vargs, &flags);
+	if (check == -1)
+		return (-1);
+	return (check);
 }
 
 int	ft_printf(char const *str, ...)
@@ -95,7 +102,6 @@ int	ft_printf(char const *str, ...)
 	va_list	vargs;
 	int		len;
 	int		check;
-	t_flags	flags;
 
 	if (!str)
 		return (-1);
@@ -105,21 +111,15 @@ int	ft_printf(char const *str, ...)
 	{
 		if (*str == '%')
 		{
-			str++;
-			if (!*str)
-				return (va_end(vargs), -1);
-			flags = (t_flags){0};
-			ft_parse_flags(&str, &flags);
-			if (!*str || (check = ft_manag(*str, &vargs, &flags) == -1))
+			check = ft_handle_format(&str, &vargs);
+			if (check == -1)
 				return (va_end(vargs), -1);
 			len += check;
 		}
+		else if (write(1, str, 1) == -1)
+			return (va_end(vargs), -1);
 		else
-		{
-			if (write(1, str, 1) == -1)
-				return (va_end(vargs), -1);
 			len++;
-		}
 		str++;
 	}
 	return (va_end(vargs), len);
