@@ -1,5 +1,6 @@
 
 #include "ft_printf.h"
+#include <stdio.h>
 
 int ft_print_add(unsigned long add)
 {
@@ -27,7 +28,6 @@ static int ft_mang_null(t_flags flags, t_variable *val)
 			return (-1);
 		val->count += val->check;
 	}
-		val->count += 
 	val->check = write(1, "(nil)", 5);
 	if (val->check == -1)
 		return (-1);
@@ -39,7 +39,9 @@ static int ft_mang_null(t_flags flags, t_variable *val)
 			return (-1);
 		val->count += val->check;
 	}
-		val->count += pading_space(flags.width - val->len_digits);
+	if ((val->check = pading_space(flags.width - val->len_digits)) == -1)
+		return (-1);
+	val->count += val->check;
 	return (val->count);
 }
 
@@ -61,8 +63,9 @@ int ft_putadd(unsigned long add, t_flags flags, t_variable val)
 			return (-1);
 		val.count += val.check;
 	}
-	if ((val.count = pading_zero(val.len_zeros)) == -1)
+	if ((val.check = pading_zero(val.len_zeros)) == -1)
 		return (-1);
+	val.count += val.check;
 	if ((val.check = ft_print_add(add)) == -1)
 		return (-1);
 	val.count += val.check;
