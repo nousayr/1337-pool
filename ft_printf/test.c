@@ -3,6 +3,5 @@
 
 int main()
 {
-    close(1);
-    printf("%i", printf("hello"));
+    printf("%i", printf("%p\n", NULL));
 }

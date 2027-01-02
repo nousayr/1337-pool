@@ -1,3 +1,4 @@
+
 #include "ft_printf.h"
 
 int	ft_print_nbr(long nbr)
@@ -72,7 +73,7 @@ static int	ft_putnbr_last(long nbr, t_flags flags, t_variable *val)
 	return (val->count);
 }
 
-int	ft_putnbr(long nbr, t_flags flags, t_variable val)
+int ft_putnbr_bonus(long nbr, t_flags flags, t_variable val)
 {
 	manag_sign(&nbr, flags, &val);
 	if (flags.dot == 1 && flags.precision > val.len_digits)

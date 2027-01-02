@@ -19,12 +19,9 @@ int ft_print_add(unsigned long add)
 
 static int ft_mang_null(t_flags flags, t_variable *val)
 {
-	val->len_digits = 5;
-	if (flags.dot == 1 && flags.precision < 5)
-		return (pading_space(flags.width));
-	if (flags.width > val->len_digits && flags.minus == 0)
+	if (flags.width > 5 && flags.minus == 0)
 	{
-		if ((val->check = pading_space(flags.width - val->len_digits)) == -1)
+		if ((val->check = pading_space(flags.width - 5)) == -1)
 			return (-1);
 		val->count += val->check;
 	}
@@ -32,20 +29,17 @@ static int ft_mang_null(t_flags flags, t_variable *val)
 	if (val->check == -1)
 		return (-1);
 	val->count += val->check;
-	if(flags.minus == 1 && flags.width > val->len_digits)
+	if(flags.minus == 1 && flags.width > 5)
 	{
-		val->check += pading_space(flags.width - val->len_digits);
+		val->check = pading_space(flags.width - 5);
 		if (val->check == -1)
 			return (-1);
 		val->count += val->check;
 	}
-	if ((val->check = pading_space(flags.width - val->len_digits)) == -1)
-		return (-1);
-	val->count += val->check;
 	return (val->count);
 }
 
-int ft_putadd(unsigned long add, t_flags flags, t_variable val)
+int ft_putadd_bonus(unsigned long add, t_flags flags, t_variable val)
 {
 	if (!add)
 		return (ft_mang_null(flags, &val));

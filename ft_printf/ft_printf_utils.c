@@ -38,7 +38,7 @@ int	ft_putnbr(long nb)
 		aux = ft_putnbr(nb / 10);
 		if (aux == -1)
 			return (-1);
-		len++;
+		len += aux;
 	}
 	if (ft_putchar(num) == -1)
 		return (-1);
@@ -46,7 +46,7 @@ int	ft_putnbr(long nb)
 	return (len);
 }
 
-int	ft_putnbr_hexa(unsigned long nbr, char c)
+int	ft_puthex(unsigned long nbr, char c)
 {
 	int		len;
 	int		mod;
@@ -61,7 +61,7 @@ int	ft_putnbr_hexa(unsigned long nbr, char c)
 		base = "0123456789abcdef";
 	if (nbr > 15)
 	{
-		aux = ft_putnbr_hexa((nbr / 16), c);
+		aux = ft_puthex((nbr / 16), c);
 		if (aux == -1)
 			return (-1);
 		len += aux;
@@ -73,17 +73,19 @@ int	ft_putnbr_hexa(unsigned long nbr, char c)
 	return (len);
 }
 
-int	ft_putptr(void *ptr)
+int	ft_putadd(void *ptr)
 {
 	int	len;
 	int	aux;
 
 	len = 0;
 	aux = 0;
+	if (!ptr)
+		return (write(1, "(nil)", 5));
 	if (ft_putstr("0x") == -1)
 		return (-1);
 	len += 2;
-	aux = ft_putnbr_hexa((unsigned long)ptr, 'x');
+	aux = ft_puthex((unsigned long)ptr, 'x');
 	if (aux == -1)
 		return (-1);
 	len += aux;

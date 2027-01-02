@@ -27,7 +27,7 @@ static int ft_mang_null(t_flags flags, t_variable val)
     return (val.count);
 }
 
-int ft_putstr(char *str, t_flags flags, t_variable val)
+int ft_putstr_bonus(char *str, t_flags flags, t_variable val)
 {
     if (!str)
         return (ft_mang_null(flags, val));

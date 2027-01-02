@@ -1,7 +1,7 @@
 
 #include "ft_printf.h"
 
-int ft_putchar(char c, t_flags flags, t_variable val)
+int ft_putchar_bonus(char c, t_flags flags, t_variable val)
 {
 	if (flags.width > 1 && flags.minus == 0)
 	{
